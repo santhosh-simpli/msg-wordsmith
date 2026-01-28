@@ -1,0 +1,57 @@
+<div class="robot-shell">
+    <header class="robot-header">MSG Wordsmith AI</header>
+    <main class="robot-main">
+        <div class="card">
+            <label>Enter a word</label>
+            <input [(ngModel)]="word" placeholder="e.g. serendipity" />
+            <div class="actions">
+                <button (click)="getInfo()">Get Meaning / Opposite / Origin</button>
+                <div class="drop">
+                    <button (click)="generate('poem')">Poem</button>
+                    <button (click)="generate('paragraph')">Paragraph</button>
+                    <button (click)="generate('story')">Story</button>
+                </div>
+            </div>
+        </div>
+        <div class="results">
+            <!-- Word Info Results -->
+            <ng-container *ngIf="wordInfo$ | async as wordInfo">
+                <section *ngIf="wordInfo && wordInfo.meanings?.length">
+                    <h3>Meaning</h3>
+                    <ul>
+                        <li *ngFor="let m of wordInfo.meanings">{{m}}</li>
+                    </ul>
+                </section>
+                <section *ngIf="wordInfo && wordInfo.antonyms?.length">
+                    <h3>Opposite</h3>
+                    <ul>
+                        <li *ngFor="let a of wordInfo.antonyms">{{a}}</li>
+                    </ul>
+                </section>
+                <section *ngIf="wordInfo && wordInfo.origin">
+                    <h3>Origin</h3>
+                    <p>{{wordInfo.origin}}</p>
+                </section>
+                <section *ngIf="wordInfo && wordInfo.phonetics?.length">
+                    <h3>Phonetics</h3>
+                    <ul>
+                        <li *ngFor="let p of wordInfo.phonetics">
+                            <span *ngIf="p.text">{{p.text}}</span>
+                            <audio *ngIf="p.audio" controls [src]="p.audio"></audio>
+                        </li>
+                    </ul>
+                </section>
+            </ng-container>
+            <!-- Generated Results -->
+            <ng-container *ngIf="generate$ | async as generated">
+                <section *ngIf="generated && generated.generated">
+                    <h3>Generated</h3>
+                    <pre class="generated">{{generated.generated}}</pre>
+                </section>
+            </ng-container>
+            <div *ngIf="loading" class="loading">Processing…</div>
+            <div *ngIf="error" class="error">{{error}}</div>
+        </div>
+    </main>
+    <footer class="robot-footer">Robotic theme • Telugu letters in soft background</footer>
+</div>

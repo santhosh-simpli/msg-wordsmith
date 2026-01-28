@@ -1,0 +1,12 @@
+.shloka-shell {
+    padding: 1rem;
+}
+
+.sanskrit {
+    font-family: 'Noto Sans Devanagari', serif;
+    white-space: pre-wrap;
+}
+
+.error {
+    color: red;
+}

@@ -1,0 +1,15 @@
+.robot-shell {
+    /* minimal existing styles reused */
+}
+
+.robot-header {}
+
+.robot-main {}
+
+.card {}
+
+.results {}
+
+.generated {
+    white-space: pre-wrap;
+}

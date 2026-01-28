@@ -1,0 +1,104 @@
+.robot-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column
+}
+
+.robot-header {
+    font-size: 1.6rem;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(90deg, #0f1724, #071122);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5)
+}
+
+.robot-main {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    padding: 32px;
+    align-items: flex-start
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 18px;
+    border-radius: 12px;
+    min-width: 320px
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: inherit
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px
+}
+
+button {
+    background: linear-gradient(90deg, #00e0ff, #9af7ff);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.results {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 18px;
+    border-radius: 12px
+}
+
+h3 {
+    margin: 0 0 8px 0;
+    color: #00e0ff
+}
+
+.generated {
+    white-space: pre-wrap;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 8px
+}
+
+.loading {
+    margin-top: 12px;
+    color: #ffd77a
+}
+
+.error {
+    margin-top: 12px;
+    color: #ff6b6b
+}
+
+.robot-shell::before {
+    content: 'అ ఆ ఇ ఈ ఉ ఊ ఋ ఎ ఏ ఐ ఓ ఔ క ఖ గ ఘ చ ఛ జ';
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    font-size: 140px;
+    opacity: 0.03;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00e0ff;
+    pointer-events: none;
+    mix-blend-mode: overlay
+}
+
+.robot-shell>* {
+    position: relative;
+    z-index: 1
+}

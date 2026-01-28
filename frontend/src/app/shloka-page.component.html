@@ -1,0 +1,32 @@
+<div class="shloka-shell">
+    <h2>Bhagavad Gita Shloka</h2>
+    <label>Enter shloka number (e.g. 2.47 or 1.1)</label>
+    <input [(ngModel)]="numberInput" placeholder="2.47" />
+    <button (click)="fetch()">Get Shloka</button>
+    <button (click)="listAll()">List all shlokas</button>
+
+    <div *ngIf="loading">Loading…</div>
+    <div *ngIf="error" class="error">{{error}}</div>
+
+    <div *ngIf="shloka">
+        <h3>Shloka {{shloka.number}}</h3>
+        <pre class="sanskrit">{{shloka.shloka}}</pre>
+        <section>
+            <h4>Explanation (English)</h4>
+            <p>{{shloka.explanation_en}}</p>
+        </section>
+        <section>
+            <h4>వ్యాఖ్యానం (తెలుగు)</h4>
+            <p>{{shloka.explanation_te}}</p>
+        </section>
+    </div>
+    <div *ngIf="shlokaList?.length">
+        <h3>All Shlokas</h3>
+        <ul>
+            <li *ngFor="let s of shlokaList">
+                <a href="#" (click)="$event.preventDefault(); select(s.number)">{{s.number}} — {{s.shloka |
+                    slice:0:60}}...</a>
+            </li>
+        </ul>
+    </div>
+</div>
